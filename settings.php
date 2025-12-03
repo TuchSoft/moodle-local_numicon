@@ -18,7 +18,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Section number icon filter - A simple JS based filter to turn number into icon in section,course and activity title
+ * Better course icons - A simple JS based filter to turn number into icon in section,course and activity title
  *
  * @package local_numicon
  * @copyright 2025 TuchSoft <https://tuchsoft.com>

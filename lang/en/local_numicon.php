@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Section number icon filter - A simple JS based filter to turn number into icon in section,course and activity title
+ * Better course icons - A simple JS based filter to turn number into icon in section,course and activity title
  *
  * @package local_numicon
  * @copyright 2025 TuchSoft <https://tuchsoft.com>
@@ -26,7 +26,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Section number icon filter';
+$string['pluginname'] = 'Better course icons';
 $string['privacy:metadata'] = 'This plugin does not store personal data, nor does it export personal data to an external location.';
 
 $string['settings:activity'] = 'Enable on activity\'s title';

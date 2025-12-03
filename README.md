@@ -11,10 +11,10 @@
     
 </p>
 
-# Section number icon filter (moodle-local\_numicon)
+# Better course icons (moodle-local\_numicon)
 Transforms leading numbers in sections and activities titles into icons.
 
-![Section number icon filter poster](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodle_plugin/tuchsoft_local_numicon_poster.png)
+![Better course icons poster](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodle_plugin/tuchsoft_local_numicon_poster.png)
 
 
 ## **Description**
@@ -30,7 +30,7 @@ By defualt the number must be the very first element of the title and followed i
 1. Place the local\_numicon folder into the /local/ directory of your Moodle installation.
 2. In your Moodle site, go to *Site administration* \> *Notifications*.
 3. Complete the installation process.
-4. Navigate to `Site administration` \> `Plugins` \> `Filters` \> `Section number icon filter` to configure the plugin settings.
+4. Navigate to `Site administration` \> `Plugins` \> `Filters` \> `Better course icons` to configure the plugin settings.
 
 
 ## **Configuration**
