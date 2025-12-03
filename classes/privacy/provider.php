@@ -23,7 +23,7 @@
  * @see https://tuchsoft.com/plugin/moodle/local_numicon <Documentations and tutorials>
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-namespace portfolio_download\privacy;
+namespace local_numicon\privacy;
 
 /**
  * Privacy Provider for the local_numicon plugin.
