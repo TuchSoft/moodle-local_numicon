@@ -7,12 +7,15 @@
     <a href="https://twitter.com/tuchsoft"><img src="https://badgen.net/badge/twitter/@tuchsoft/?icon&label" /></a>
     <a href="https://tuchsoft.com"><img src="https://badgen.net/badge/icon/tuchsoft.com/?icon=chrome&label" /></a>
 <a href="https://github.com/tuchsoft/"><img src="https://badgen.net/static/GitHub/Tuchsoft/?icon=github&label" /></a>
-    
-    
+
+
 </p>
 
-# Better course icons (moodle-local\_numicon)
-Transforms leading numbers in sections and activities titles into icons.
+
+# **Section number icon filter (moodle-local\_numicon) \- Moodle Plugin**
+[![ci](https://github.com/TuchSoft/moodle-local_numicon/actions/workflows/build.yml/badge.svg)](https://github.com/TuchSoft/moodle-local_numicon/actions/workflows/build.yml)
+
+Transforms leading elements in sections and activities titles into icons.
 
 ![Better course icons poster](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodle_plugin/tuchsoft_local_numicon_poster.png)
 
@@ -60,8 +63,8 @@ See [Other useful regex](#other-useful-regex)
 
 #### **Other useful regex**
 
-* **Letters and numbers** if you want to use letters and numbers in the numbering system you can set the regex to something like "[`^#([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%23%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=%23A.1.2%20Section%20title%0A%231.2.A.1%20Section%20title)" that include numbers, uppercase letters and dot, preceeded by a hash (#). 
-* **The first token** if you want to exlude any leading character, and simlpy use the first token in the title as the icon, you can use "[`^(.*?)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28.%2A%3F%29%5Cs%2B%28.%2A%29%2Fgm&text=WHATEVER%20Section%20title%0A%241%20Section%20title)" or combining with the above format without the hash, you can use "[`^([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=A.1.2%20Section%20title%0A1.2.A.1%20Section%20title)"; 
+* **Letters and numbers** if you want to use letters and numbers in the numbering system you can set the regex to something like "[`^#([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%23%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=%23A.1.2%20Section%20title%0A%231.2.A.1%20Section%20title)" that include numbers, uppercase letters and dot, preceeded by a hash (#).
+* **The first token** if you want to exlude any leading character, and simlpy use the first token in the title as the icon, you can use "[`^(.*?)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28.%2A%3F%29%5Cs%2B%28.%2A%29%2Fgm&text=WHATEVER%20Section%20title%0A%241%20Section%20title)" or combining with the above format without the hash, you can use "[`^([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=A.1.2%20Section%20title%0A1.2.A.1%20Section%20title)";
 * **Roman numbers** if you want to use roman numbers insted of decimals you can use something like "[`^([IXV]+)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5BIXV%5D%2B%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=IX.%20Section%20title%0AXVVI.%20Section%20title)".
 * **Difficulty scale** you can use the plugins also to show any sort of badge like a difficulty scale or other type of info, for example using a regex like this one "[`^((?:EASY)+|(?:NORMAL)+|(?:DIFFICULT)+)\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%28%3F%3AEASY%29%2B%7C%28%3F%3ANORMAL%29%2B%7C%28%3F%3ADIFFICULT%29%2B%29%5Cs%2A%28.%2A%29%2Fgm&text=DIFFICULT%20Section%20title%0AEASY%20Section%20title)".
 * **Capturing the last token** you can use the last token instead of the first one to diaply the icon using named capture groups, (keep in mind that the icon will always be place at the beginning regardles of wherte the token is extracted from the text) you can use something like this "[`(?<title>.*?)\s+(?<num>\d+)$`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%28%3F%3Ctitle%3E.%2A%3F%29%5Cs%2B%28%3F%3Cnum%3E%5Cd%2B%29%24%2Fgm&text=Section%201%0ASection%20418%0A)";
@@ -102,7 +105,7 @@ Keep in mind that the plugin's effect isn't visible while you're in course editi
 
 
 ## Issues
-Please submit bugs and feature requests as **[new GitHub issues](https://github.com/tuchsoft/moodle-local_numicon/issues/new)**. 
+Please submit bugs and feature requests as **[new GitHub issues](https://github.com/tuchsoft/moodle-local_numicon/issues/new)**.
 Provide a **meaningful description** with relevant information to help us understand and address the issue effectively.
 
 
@@ -131,7 +134,7 @@ Screenshot of the plugin in action, with theme "Boost" and "Custom section/Topic
 
 Contributions, issues and feature requests are welcome!
 
-Feel free to check [issues page](github.com/tuchsoft/moodle-local_numicon/issues). 
+Feel free to check [issues page](github.com/tuchsoft/moodle-local_numicon/issues).
 
 ## Show your support
 
