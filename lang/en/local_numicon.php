@@ -42,6 +42,17 @@ $string['settings:icon:circle'] = 'Circle';
 $string['settings:icon:square'] = 'Square';
 $string['settings:icon_desc'] = 'Background icon to use (square or circle)';
 $string['settings:regex'] = 'Regex';
-$string['settings:regex_desc'] = 'For advanced users only.<br> Regex to match the number: $1 = number, $2 = rest of the title';
+$string['settings:regex_text_desc'] = 'For advanced users only.<br> Regex to match the number: $1 = number, $2 = rest of the title';
+$string['settings:regex_sel_desc'] = 'Select a preset and edit it below';
 $string['settings:section'] = 'Enable on section\'s title';
 $string['settings:section_desc'] = 'Enable the number to icon transformation on section\'s title';
+
+$string['settings:regex:dot_follow'] = 'Icon at the beginning followed by a dot';
+$string['settings:regex:hash'] = 'Icon at the beginning preceded by a hash';
+$string['settings:regex:first_token'] = 'The first token of the title (until the first space)';
+$string['settings:regex:last_token'] = 'The last token of the title (from the last space)';
+$string['settings:regex:custom'] = 'Use a custom regex';
+$string['settings:regex:select'] = 'Select...';
+
+
+

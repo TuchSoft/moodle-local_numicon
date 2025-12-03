@@ -1,5 +1,8 @@
 <?php
+
+
 // This file is part of Moodle - http://moodle.org/
+
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -23,6 +26,8 @@
  * @see https://tuchsoft.com/plugin/moodle/local_numicon <Documentations and tutorials>
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+use local_numicon\settings\admin_setting_configselecttext;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -52,10 +57,22 @@ if ($ADMIN->fulltree) {
             'icon' => new lang_string('settings:breadcrumb:icon', 'local_numicon'),
         ]));
 
+    $settings->add(new admin_setting_configselecttext('local_numicon/regex',
+        new lang_string('settings:regex', 'local_numicon'),
+        new lang_string('settings:regex_sel_desc', 'local_numicon'),
+        new lang_string('settings:regex_text_desc', 'local_numicon'),
+        "^(.*?)\\.\\s*(.*)",
+        [
+            "^(.*?)\\.\\s*(.*)" => new lang_string('settings:regex:dot_follow', 'local_numicon'),
+            "^#(.*?)\\s+(.*)" => new lang_string('settings:regex:hash', 'local_numicon'),
+            "^(.*?)\\s+(.*)" => new lang_string('settings:regex:first_token', 'local_numicon'),
+            "(.*?)\\s+(\\d+)$" => new lang_string('settings:regex:last_token', 'local_numicon'),
+        ]
+    ));
 
 
-    $settings->add(new admin_setting_configtext('local_numicon/regex',
+   /* $settings->add(new admin_setting_configtext('local_numicon/regextext',
         new lang_string('settings:regex', 'local_numicon'),
         new lang_string('settings:regex_desc', 'local_numicon'),
-        "^(\\d*?)\\.\\s*(.*)"));
+        "^(\\d*?)\\.\\s*(.*)"));*/
 }
