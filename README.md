@@ -21,7 +21,7 @@ Transforms leading elements in sections and activities titles into icons and emo
 
 
 ## **Description**
-This plugin converts elements in section and activity titles into icons, giving you the ability to customize activities icons and provide a visual and distinct numbering for your course elements.
+This plugin converts elements in section and activity titles into icons, giving you the ability to customise activity icons and provide a visual and distinct numbering for your course elements.
 
 By default the icon element must be the very first element of the title and followed immediately by a period (e.g., "1."), to be automatically transformed into an icon when the page loads, but you can configure another format if you like, see the [Configuring the Regular Expression](#configuring-the-regular-expression)
 
@@ -35,8 +35,8 @@ By default the icon element must be the very first element of the title and foll
 1. Download the latest version from [https://tuchsoft.com/moodle-plugins/local_numicon/releases/](https://tuchsoft.com/moodle-plugins/local_numicon/releases/)
 2. In your Moodle site, go to `Site administration` \> `Plugins` \> `Install plugins`.
 3. Upload the zip file, and click `Install plugin from the ZIP file`.
-3. Complete the installation process.
-4. Navigate to `Site administration` \> `Appearance` \> `Better course icons` to configure the plugin settings.
+4. Complete the installation process.
+5. Navigate to `Site administration` \> `Appearance` \> `Better course icons` to configure the plugin settings.
 
 See https://docs.moodle.org/en/Installing_plugins for details on installing Moodle plugins
 
@@ -53,16 +53,16 @@ Keep in mind that the plugin's effect isn't visible while you're in course editi
 ## **Configuration**
 * **Enable for Sections:** Toggles the display of Numicon icons for section titles. This feature is enabled by default.
 * **Enable for Activities:** Toggles the display of Numicon icons for activity titles. **Important Note:** Activity titles are displayed in various areas within Moodle, not solely on the course page. The plugin's functionality is not guaranteed to work consistently across all these locations.
-* **Breadcrumb Title Display:** This setting allows you to control how titles are displayed within the breadcrumbs (show the icon, show the non trasformed text, hide both). Please be aware that the plugin cannot differentiate between activity and section titles in the breadcrumbs. Therefore, if a title in the breadcrumbs matches the configured format, it will be transformed regardless of the "Enable for Activities" and "Enable for Sections" settings (unless both are disabled, in which case the plugin will not modify breadcrumb titles).
-* **Icon Selection (Regex):** Choose what part of the title should be converted to an Icon. You can select a pre-configured Regular Expression (regex) or specify a custom one. By default, the plugin only recognizes whole numbers followed by a period (e.g., "1."). This advanced setting unlocks the ability to select more intricate patterns, as discussed in the "Working with Subsections" section.
+* **Breadcrumb Title Display:** This setting allows you to control how titles are displayed within the breadcrumbs (show the icon, show the non-transformed text, hide both). Please be aware that the plugin cannot differentiate between activity and section titles in the breadcrumbs. Therefore, if a title in the breadcrumbs matches the configured format, it will be transformed regardless of the "Enable for Activities" and "Enable for Sections" settings (unless both are disabled, in which case the plugin will not modify breadcrumb titles).
+* **Icon Selection (Regex):** Choose what part of the title should be converted to an Icon. You can select a pre-configured Regular Expression (regex) or specify a custom one. By default, the plugin only recognises whole numbers followed by a period (e.g., "1."). This advanced setting unlocks the ability to select more intricate patterns, as discussed in the "Working with Subsections" section.
 
 
 ### **Configuring the Regular Expression**
 
 > [!NOTE]  
-> From version `0.9.2` is it now possible to select the regex from a pre-configured list.
+> From version `0.9.2` it is now possible to select the regex from a pre-configured list.
 
-To determine which part of the title will be transformed into the icon, this plugin utilizes a special syntax called Regular Expressions (often shortened to "regex"). Regex is a powerful tool for matching patterns of characters within a string.
+To determine which part of the title will be transformed into the icon, this plugin utilises a special syntax called Regular Expressions (often shortened to "regex"). Regex is a powerful tool for matching patterns of characters within a string.
 
 This capability allows for the creation of quite sophisticated patterns, extending the plugin's utility beyond its original purpose. For example, you could potentially display words, informational snippets, or other content as icons.
 
@@ -80,29 +80,29 @@ See [Other useful regex](#other-useful-regex)
 
 #### **Other useful regex**
 
-* **Letters and numbers** if you want to use letters and numbers in the numbering system you can set the regex to something like "[`^#([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%23%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=%23A.1.2%20Section%20title%0A%231.2.A.1%20Section%20title)" that include numbers, uppercase letters and dot, preceeded by a hash (#).
-* **The first token** if you want to exlude any leading character, and simlpy use the first token in the title as the icon, you can use "[`^(.*?)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28.%2A%3F%29%5Cs%2B%28.%2A%29%2Fgm&text=WHATEVER%20Section%20title%0A%241%20Section%20title)" or combining with the above format without the hash, you can use "[`^([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=A.1.2%20Section%20title%0A1.2.A.1%20Section%20title)";
-* **Roman numbers** if you want to use roman numbers insted of decimals you can use something like "[`^([IXV]+)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5BIXV%5D%2B%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=IX.%20Section%20title%0AXVVI.%20Section%20title)".
+* **Letters and numbers** if you want to use letters and numbers in the numbering system you can set the regex to something like "[`^#([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%23%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=%23A.1.2%20Section%20title%0A%231.2.A.1%20Section%20title)" that includes numbers, uppercase letters and dot, preceded by a hash (#).
+* **The first token** if you want to exclude any leading character, and simply use the first token in the title as the icon, you can use "[`^(.*?)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28.%2A%3F%29%5Cs%2B%28.%2A%29%2Fgm&text=WHATEVER%20Section%20title%0A%241%20Section%20title)" or combining with the above format without the hash, you can use "[`^([\d\\.A-Z]*)\s+(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5B%5Cd%5C%5C.A-Z%5D%2A%29%5Cs%2B%28.%2A%29%2Fgm&text=A.1.2%20Section%20title%0A1.2.A.1%20Section%20title)";
+* **Roman numbers** if you want to use roman numbers instead of decimals you can use something like "[`^([IXV]+)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5BIXV%5D%2B%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=IX.%20Section%20title%0AXVVI.%20Section%20title)".
 * **Difficulty scale** you can use the plugins also to show any sort of badge like a difficulty scale or other type of info, for example using a regex like this one "[`^((?:EASY)+|(?:NORMAL)+|(?:DIFFICULT)+)\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%28%3F%3AEASY%29%2B%7C%28%3F%3ANORMAL%29%2B%7C%28%3F%3ADIFFICULT%29%2B%29%5Cs%2A%28.%2A%29%2Fgm&text=DIFFICULT%20Section%20title%0AEASY%20Section%20title)".
-* **Capturing the last token** you can use the last token instead of the first one to diaply the icon using named capture groups, (keep in mind that the icon will always be place at the beginning regardles of wherte the token is extracted from the text) you can use something like this "[`(?<title>.*?)\s+(?<num>\d+)$`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%28%3F%3Ctitle%3E.%2A%3F%29%5Cs%2B%28%3F%3Cnum%3E%5Cd%2B%29%24%2Fgm&text=Section%201%0ASection%20418%0A)";
+* **Capturing the last token** you can use the last token instead of the first one to display the icon using named capture groups, (keep in mind that the icon will always be placed at the beginning regardless of where the token is extracted from the text) you can use something like this "[`(?<title>.*?)\s+(?<num>\d+)$`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%28%3F%3Ctitle%3E.%2A%3F%29%5Cs%2B%28%3F%3Cnum%3E%5Cd%2B%29%24%2Fgm&text=Section%201%0ASection%20418%0A)";
 * **Default** the default regex is "[`^(\d*?)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5Cd%2A%3F%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=1.%20Section%20title%0A10.%20Section%20title)"
 
 ### **Emoji**
 The plugin provides built-in support for displaying Unicode emojis. A comprehensive list of supported emojis can be found at Unicode emoji full list.
-These emojis are rendered in their original colors regardless of the context in which they appear. The CSS class .numicon-emoji controls this styling; see the styles section for more details.
+These emojis are rendered in their original colours regardless of the context in which they appear. The CSS class .numicon-emoji controls this styling; see the styles section for more details.
 
 
 ### **Styles**
-This plugin employs basic Bootstrap styling to generate the badges, and it intelligently inherits text colors from the surrounding elements.
+This plugin employs basic Bootstrap styling to generate the badges, and it intelligently inherits text colours from the surrounding elements.
 
-The badge's background color will automatically match the color of the title text. The number displayed within the icon will have its color inverted to ensure good contrast: it will appear black on light backgrounds and white on dark backgrounds.
+The badge's background colour will automatically match the colour of the title text. The number displayed within the icon will have its colour inverted to ensure good contrast: it will appear black on light backgrounds and white on dark backgrounds.
 
-For more advanced customization of the badge appearance, you can easily apply your own styles by targeting the following CSS classes at the site level:
+For more advanced customisation of the badge appearance, you can easily apply your own styles by targeting the following CSS classes at the site level:
 
 * `.numicon-container`: This class controls the positioning of the badge.
 * `.numicon-icon`: This class styles the actual circular badge element.
 * `.numicon-num`: This class styles the number text displayed inside the badge.
-* `.numicon-emoji`: Applied to all detected emoji character to rever the color filter nomrally applied to text element inside the badge.
+* `.numicon-emoji`: Applied to all detected emoji characters to reverse the colour filter normally applied to text elements inside the badge.
 
 By adding or modifying CSS rules for these classes in your site's custom CSS, you have full control over the visual presentation of the icons.
 
