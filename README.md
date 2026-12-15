@@ -12,38 +12,55 @@
 </p>
 
 
-# **Section number icon filter (moodle-local\_numicon) \- Moodle Plugin**
+# **Better course icons (moodle-local\_numicon) \- Moodle Plugin**
 [![ci](https://github.com/TuchSoft/moodle-local_numicon/actions/workflows/build.yml/badge.svg)](https://github.com/TuchSoft/moodle-local_numicon/actions/workflows/build.yml)
 
-Transforms leading elements in sections and activities titles into icons.
+Transforms leading elements in sections and activities titles into icons and emoji.
 
 ![Better course icons poster](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodleplugin/tuchsoft_local_numicon_poster.png)
 
 
 ## **Description**
-This plugin converts numbers at the start of section and activity titles into icons, providing a visual and distinct numbering for your course elements.
+This plugin converts elements in section and activity titles into icons, giving you the ability to customize activities icons and provide a visual and distinct numbering for your course elements.
 
-By defualt the number must be the very first element of the title and followed immediately by a period (e.g., "1."), to be automatically transformed into an icon when the page loads, but you can configure another format if you like, see the [Configuring the Regular Expression](#configuring-the-regular-expression)
+By default the icon element must be the very first element of the title and followed immediately by a period (e.g., "1."), to be automatically transformed into an icon when the page loads, but you can configure another format if you like, see the [Configuring the Regular Expression](#configuring-the-regular-expression)
 
-* **Number to Icon Conversion:** Converts leading numbers (or anything you want) in section and activity titles into visual badge icon.
-* **Configurable Scope:** Provides Moodle settings to enable or disable the functionality independently for section and activity names.
+* **Element to Icon Conversion:** Converts leading elements (numbers, tags, emoji) in section and activity titles into visual badge icon.
+* **Configurable Scope:** Provides settings to enable or disable the functionality independently for section and activity names.
 
+***Numicon** stands for "Numeric Icon." The plugin was originally intended only for enumerations, then Emoji and text capabilities were added, though the name remained the same.*
 
 ## **Installation**
-1. Place the local\_numicon folder into the /local/ directory of your Moodle installation.
-2. In your Moodle site, go to *Site administration* \> *Notifications*.
+
+1. Download the latest version from [https://tuchsoft.com/moodle-plugins/local_numicon/releases/](https://tuchsoft.com/moodle-plugins/local_numicon/releases/)
+2. In your Moodle site, go to `Site administration` \> `Plugins` \> `Install plugins`.
+3. Upload the zip file, and click `Install plugin from the ZIP file`.
 3. Complete the installation process.
-4. Navigate to `Site administration` \> `Plugins` \> `Filters` \> `Better course icons` to configure the plugin settings.
+4. Navigate to `Site administration` \> `Appearance` \> `Better course icons` to configure the plugin settings.
+
+See https://docs.moodle.org/en/Installing_plugins for details on installing Moodle plugins
+
+
+## **Usage**
+Once you've configured the plugin, it will automatically convert any element found in section and activity titles (where the feature is enabled) into their corresponding icons.
+
+To make this work, simply name your sections following the default format ("{number}. {title}") or the custom regex pattern you've configured in the settings.
+Keep in mind that the plugin's effect isn't visible while you're in course editing mode. To see the Numicon icons, you'll need to disable the "Edit mode".
+
+![Usage Screenshot](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodleplugin/screenshots/tuchsoft_local_numicon_screenshot_howtouse.png)
 
 
 ## **Configuration**
 * **Enable for Sections:** Toggles the display of Numicon icons for section titles. This feature is enabled by default.
 * **Enable for Activities:** Toggles the display of Numicon icons for activity titles. **Important Note:** Activity titles are displayed in various areas within Moodle, not solely on the course page. The plugin's functionality is not guaranteed to work consistently across all these locations.
 * **Breadcrumb Title Display:** This setting allows you to control how titles are displayed within the breadcrumbs (show the icon, show the non trasformed text, hide both). Please be aware that the plugin cannot differentiate between activity and section titles in the breadcrumbs. Therefore, if a title in the breadcrumbs matches the configured format, it will be transformed regardless of the "Enable for Activities" and "Enable for Sections" settings (unless both are disabled, in which case the plugin will not modify breadcrumb titles).
-* **Advanced Number Selection (Regex):** For users with more technical expertise, this field allows you to define a custom Regular Expression (regex) to identify the specific patterns in titles that should be converted into Numicon icons (or other elements). By default, the plugin only recognizes whole numbers followed by a period (e.g., "1."). This advanced setting unlocks the ability to select more intricate patterns, as discussed in the "Working with Subsections" section.
+* **Icon Selection (Regex):** Choose what part of the title should be converted to an Icon. You can select a pre-configured Regular Expression (regex) or specify a custom one. By default, the plugin only recognizes whole numbers followed by a period (e.g., "1."). This advanced setting unlocks the ability to select more intricate patterns, as discussed in the "Working with Subsections" section.
 
 
 ### **Configuring the Regular Expression**
+
+> [!NOTE]  
+> From version `0.9.2` is it now possible to select the regex from a pre-configured list.
 
 To determine which part of the title will be transformed into the icon, this plugin utilizes a special syntax called Regular Expressions (often shortened to "regex"). Regex is a powerful tool for matching patterns of characters within a string.
 
@@ -68,13 +85,11 @@ See [Other useful regex](#other-useful-regex)
 * **Roman numbers** if you want to use roman numbers insted of decimals you can use something like "[`^([IXV]+)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5BIXV%5D%2B%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=IX.%20Section%20title%0AXVVI.%20Section%20title)".
 * **Difficulty scale** you can use the plugins also to show any sort of badge like a difficulty scale or other type of info, for example using a regex like this one "[`^((?:EASY)+|(?:NORMAL)+|(?:DIFFICULT)+)\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%28%3F%3AEASY%29%2B%7C%28%3F%3ANORMAL%29%2B%7C%28%3F%3ADIFFICULT%29%2B%29%5Cs%2A%28.%2A%29%2Fgm&text=DIFFICULT%20Section%20title%0AEASY%20Section%20title)".
 * **Capturing the last token** you can use the last token instead of the first one to diaply the icon using named capture groups, (keep in mind that the icon will always be place at the beginning regardles of wherte the token is extracted from the text) you can use something like this "[`(?<title>.*?)\s+(?<num>\d+)$`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%28%3F%3Ctitle%3E.%2A%3F%29%5Cs%2B%28%3F%3Cnum%3E%5Cd%2B%29%24%2Fgm&text=Section%201%0ASection%20418%0A)";
-* **Default** the defualt regex is "[`^(\d*?)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5Cd%2A%3F%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=1.%20Section%20title%0A10.%20Section%20title)"
+* **Default** the default regex is "[`^(\d*?)\.\s*(.*)`](https://regexr.com/?engine=javascript&tool=details&expression=%2F%5E%28%5Cd%2A%3F%29%5C.%5Cs%2A%28.%2A%29%2Fgm&text=1.%20Section%20title%0A10.%20Section%20title)"
 
 ### **Emoji**
 The plugin provides built-in support for displaying Unicode emojis. A comprehensive list of supported emojis can be found at Unicode emoji full list.
 These emojis are rendered in their original colors regardless of the context in which they appear. The CSS class .numicon-emoji controls this styling; see the styles section for more details.
-
-
 
 
 ### **Styles**
@@ -91,12 +106,40 @@ For more advanced customization of the badge appearance, you can easily apply yo
 
 By adding or modifying CSS rules for these classes in your site's custom CSS, you have full control over the visual presentation of the icons.
 
+![Custom styles Screenshot](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodleplugin/screenshots/tuchsoft_local_numicon_screenshot_style.png)
 
-## **Usage**
-Once you've configured the plugin, it will automatically convert any leading numbers found in section and activity titles (where the feature is enabled) into their corresponding icons.
 
-To make this work, simply name your sections following the default format ("{number}. {title}") or the custom regex pattern you've configured in the settings.
-Keep in mind that the plugin's effect isn't visible while you're in course editing mode. To see the Numicon icons, you'll need to disable the "Edit mode".
+### Replacing the default activity icon
+To replace the default activity icons with an Emoji you can follow these simple steps, keep in mind that the result will depend on your installed theme.
+
+* Enable the plugin on activities title.
+* Name your activities.
+* Use CSS to hide the default activity icon and enlarge the Emoji, check your theme for the right css class to use.
+
+#### On `Boost`
+```css 
+    .activity-icon {
+        display: none;
+    }
+    .numicon-container {
+        scale: 1.4;
+        margin-right: 24px;
+    }
+```
+
+#### On `Edwiser Remui`
+```css 
+    .activityiconcontainer {
+        display: none;
+    }
+    .activity-altcontent, .activity-instance {
+        margin-left: 0px;
+    }
+    .numicon-container {
+        scale: 1.4;
+        margin-right: 24px;
+    }
+```
 
 
 ## **Important Notes**
@@ -121,6 +164,8 @@ Screenshot of the plugin in action, with theme "Boost" and "Custom section/Topic
 * **Mod view** ![Mod view Screenshot](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodleplugin/screenshots/tuchsoft_local_numicon_screenshot_activity_view.png)
 
 
+* **Not only numbers** ![Not only numbers Screenshot](https://raw.githubusercontent.com/TuchSoft/moodle-local_numicon/refs/heads/main/.moodleplugin/screenshots/tuchsoft_local_numicon_screenshot_notonlynumbers.png)
+
 ## Author
 
 👤 **Mattia Bonzi <mattia@tuchsoft.com>**
@@ -128,7 +173,7 @@ Screenshot of the plugin in action, with theme "Boost" and "Custom section/Topic
 * Website: [tuchsoft.com](https://tuchsoft.com)
 * Github: [@tuchsoft](https://github.com/tuchsoft)
 
-[![TuchSoft logo](https://tuchsoft.com/assets/images/logo-dark.webp)](https://tuchsoft.com)
+Built with much ❤️ and ☕ by [TuchSoft](https://tuchsoft.com)
 
 ## 🤝 Contributing
 
@@ -139,3 +184,4 @@ Feel free to check [issues page](github.com/tuchsoft/moodle-local_numicon/issues
 ## Show your support
 
 Give a ⭐️ if this project helped you!
+
